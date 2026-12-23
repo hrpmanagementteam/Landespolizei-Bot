@@ -55,6 +55,34 @@ export const botConfig = {
     prefix: process.env.PREFIX || "!",
   },
 
+  #include "discordpp.h"
+#include <iostream>
+
+void UpdatePresence(discordpp::Client* client)
+{
+    discordpp::Activity activity;
+    activity.SetType(discordpp::ActivityTypes::Playing);
+    activity.SetDetails("Hamburg RP on ERLC");
+    activity.SetState("In einem Modcall");
+
+    discordpp::ActivityTimestamps timestamps;
+    timestamps.SetStart(1798034020ULL);
+    activity.SetTimestamps(timestamps);
+
+    discordpp::ActivityParty party;
+    party.SetId("example-party");
+    party.SetCurrentSize(2);
+    party.SetMaxSize(4);
+    party.SetPrivacy(discordpp::ActivityPartyPrivacy::Private);
+    activity.SetParty(party);
+
+    client->UpdateRichPresence(activity, [](discordpp::ClientResult result) {
+        if (!result.Successful()) {
+            std::cerr << "Failed to update Rich Presence\n";
+        }
+    });
+}
+
   // =========================
   // APPLICATIONS SYSTEM
   // =========================
